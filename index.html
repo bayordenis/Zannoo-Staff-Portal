@@ -399,7 +399,7 @@ r.onload=function(){var im=new Image();im.onload=function(){var W=180,H=240,c=do
 var s=Math.max(W/im.width,H/im.height),w=im.width*s,hh=im.height*s;c.getContext("2d").drawImage(im,(W-w)/2,(H-hh)/2,w,hh);
 var d=c.toDataURL("image/jpeg",.75);hid.value=d;box.innerHTML='<img alt="" src="'+d+'">'};
 im.onerror=function(){toast("Could not read that image")};im.src=r.result};r.readAsDataURL(f)}})}
-function defClasses(){return ["EY - BABY UNIT","EY - CRECHE","EY - NURSERY","EY - PRE-NURSERY","EY - RECEPTION 1","EY - RECEPTION 2","LS - YEAR 7"].map(function(n,i){return{id:i+1,name:n}})}
+function defClasses(){return ["EY - BABY UNIT","EY - CRECHE","EY - NURSERY","EY - PRE-NURSERY","EY - RECEPTION 1","EY - RECEPTION 2","LP - YEAR 1","LP - YEAR 2","LP - YEAR 3","UP - YEAR 4","UP - YEAR 5","UP - YEAR 6","LP - YEAR 7"].map(function(n,i){return{id:i+1,name:n}})}
 function CLASSES(){var a=(db.classes&&db.classes.length?db.classes:defClasses()).map(function(c){return c.name});db.students.forEach(function(s){if(s.cls&&a.indexOf(s.cls)<0)a.push(s.cls)});return a}
 function curSess(){var d=new Date(),m=d.getMonth();return{t:m>=8?1:m<=3?2:3,y:m>=8?d.getFullYear():d.getFullYear()-1}}
 function sessLabel(t,y){return ["1ST","2ND","3RD"][t-1]+" TERM "+y+"/"+(y+1)}
